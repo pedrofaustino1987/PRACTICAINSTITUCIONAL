@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>TPI 2025 - Práctica Profesional I</title>
+    
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11pt; 
+            margin: 0; 
+            padding: 10px; /* Reducido para móviles */
+            background-color: #f0f0f0; 
+            color: #333;
+            line-height: 1.6; 
+        }
+
+        /* Contenedor que simula la hoja A4 Horizontal */
+        .container {
+            width: 95%; 
+            max-width: 1100px; /* Se mantine el max-width para pantallas grandes */
+            margin: 10px auto; /* Margen reducido */
+            padding: 0; 
+            background-color: white; 
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); 
+            min-height: 650px; 
+        }
+
+        /* ------------------------------------- */
+        /* ESTILOS DE LA CABECERA */
+        /* ------------------------------------- */
+        header {
+            background-color: #D89F0A; 
+            padding: 15px 30px; 
+            border: 1px solid #c99309; 
+            border-bottom: 3px double #0056b3; 
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center; 
+            align-items: center; 
+        }
+
+        .header-content-group {
+            display: flex; 
+            align-items: center; 
+            text-align: left; 
+        }
+
+        .logo-placeholder {
+            margin-right: 15px; 
+            line-height: 0; 
+        }
+        
+        .logo-placeholder img {
+            height: 70px; 
+            width: auto;
+            border-radius: 5px; 
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+            background-color: transparent; 
+            vertical-align: middle; 
+        }
+
+        .header-text p {
+            margin: 0; 
+            font-size: 0.85em; 
+            color: #111;
+        }
+        
+        /* ... (Resto de estilos no específicos del responsive: títulos, listas, notas, etc.) ... */
+        
+        .program-line {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #0056b3; 
+            margin: 0 0 15px 0; 
+        }
+
+        .main-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #0056b3; 
+            padding-bottom: 8px;
+            margin-top: 45px; 
+            margin-bottom: 15px; 
+        }
+
+        .consigna-interlineado p,
+        .consigna-interlineado li {
+            line-height: 1.5; 
+            text-align: justify; 
+        }
+        
+        .consigna-interlineado h2,
+        .consigna-interlineado h3 {
+            text-align: left;
+            line-height: 1.6; 
+        }
+        
+        .content-body {
+            padding: 0 30px 30px 30px; 
+        }
+        
+        h2, h3 {
+            color: #0056b3; 
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+
+        .info-label {
+            color: #0056b3; 
+        }
+
+        .info-data {
+            font-weight: bold;
+        }
+
+        ul {
+            list-style: decimal;
+            padding-left: 20px;
+        }
+
+        sup {
+            font-size: 0.7em;
+            vertical-align: super;
+            line-height: 0;
+            margin-left: 2px;
+            color: #111; 
+        }
+
+        .note {
+            font-style: italic;
+            color: #666;
+            margin-top: 5px;
+            display: block;
+            font-size: 0.9em; 
+            text-align: left; 
+            line-height: 1.2; 
+        }
+
+        /* Tabla Estilos (Diseño de escritorio por defecto) */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px; 
+            font-size: 0.9em; 
+        }
+
+        th, td {
+            border: 1px solid #b3cde0; 
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #D89F0A; 
+            font-weight: bold;
+            color: #000; 
+        }
+        
+        tbody tr:nth-child(odd) td {
+            background-color: #FFFBE5; 
+        }
+
+        tbody tr:nth-child(even) td {
+            background-color: #FFECB3; 
+        }
+
+        .justified-content {
+            text-align: justify;
+            line-height: 1.4; 
+        }
+
+        .table-reference-block {
+            margin-top: 30px;
+            border-top: 1px solid #ccc;
+            padding-top: 15px;
+        }
+
+        .table-reference-block p {
+            margin-bottom: 5px; 
+            font-size: 10pt; 
+        }
+        
+        .js-status {
+            margin-top: 30px;
+            padding: 10px;
+            background-color: #e0f2f7; 
+            border: 1px solid #0056b3; 
+            text-align: center;
+            cursor: default; 
+            color: #0056b3;
+            font-weight: bold;
+        }
+        
+        .js-status-active {
+            background-color: #ccffcc !important;
+            color: #006400 !important;
+            border-color: #006400 !important;
+        }
+        
+        /* ------------------------------------- */
+        /* MEDIA QUERIES PARA RESPONSIVE DESIGN (Móviles) */
+        /* ------------------------------------- */
+        @media screen and (max-width: 768px) {
+            
+            /* Ajustes generales del contenedor */
+            .container {
+                width: 98%;
+                box-shadow: none; /* Se quita la sombra para apariencia más nativa de app */
+                margin: 0 auto;
+            }
+            
+            /* Ajustes del padding principal */
+            .content-body {
+                padding: 0 10px 10px 10px;
+            }
+
+            /* Cabecera apilada para ahorrar espacio horizontal */
+            .header-content-group {
+                flex-direction: column;
+                text-align: center; /* Centrar texto al apilar */
+            }
+
+            .logo-placeholder {
+                margin-right: 0;
+                margin-bottom: 10px; /* Separación después del logo */
+            }
+
+            .header-text {
+                text-align: center; /* Centrar las líneas de texto */
+            }
+
+            /* HACK DE TABLA RESPONSIVE: De tabla a bloques apilados */
+            table {
+                border: 0; /* Eliminar el borde general de la tabla */
+            }
+
+            table thead {
+                display: none; /* Ocultar los encabezados originales (th) */
+            }
+
+            table, tbody, tr, td {
+                display: block; /* Convertir todos los elementos a bloques */
+                width: 100%; /* Asegurar que ocupen todo el ancho */
+            }
+            
+            /* Ajuste de las filas para agregar separación visual */
+            tbody tr {
+                margin-bottom: 15px;
+                border: 1px solid #ddd;
+                padding-top: 5px;
+                background-color: #fff !important; /* Base blanca para las filas */
+            }
+
+            td {
+                border: none; /* Eliminar bordes de las celdas */
+                border-bottom: 1px solid #eee; /* Agregar separador entre celdas */
+                position: relative;
+                padding-left: 50%; /* Espacio para el nuevo 'label' */
+                text-align: right;
+                font-size: 10pt; /* Letra un poco más pequeña en móvil */
+            }
+
+            /* Seudoelemento para mostrar el encabezado de la columna */
+            td::before {
+                /* Atributos para obtener el texto del encabezado original */
+                content: attr(data-label); 
+                position: absolute;
+                left: 6px;
+                width: 45%; 
+                padding-right: 10px;
+                white-space: nowrap; /* Evitar que el label se rompa */
+                text-align: left;
+                font-weight: bold;
+                color: #0056b3; /* Color azul para el label */
+            }
+            
+            /* Rejuste del contenido de la tabla */
+            .justified-content {
+                text-align: left; /* Volver a alinear a la izquierda el texto largo */
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content-group">
+                <div class="logo-placeholder">
+                    <img src="roque.png" alt="Logo Instituto Superior Roque González">
+                </div>
+                
+                <div class="header-text">
+                    <p class="header-line">"INSTITUTO SUPERIOR ROQUE GONZALEZ" 0402</p>
+                    <p class="header-line">ESTABLECIMIENTO de EDUCACIÓN PÚBLICA de GESTIÓN PRIVADA</p>
+                    <p class="header-line">COLÓN 2028 - Tel. 03764-423401 <a href="http://www.roquegonzalez.com.ar" target="_blank">www.roquegonzalez.com.ar</a></p>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <p class="program-line">Profesorado de Educación Tecnológica</p>
+            
+            <p class="info-label">Espacio Curricular: <span class="info-data">Práctica Profesional I</span></p>
+            <p>Docentes a cargo: <span class="info-data">Liliana Uhlmann; Ramón Ramírez</span></p>
+            <p>Estudiante: <span class="info-data">Benitez, Franco Pedro</span></p>
+            <p>Fecha de primera presentación: <span class="info-data">Junio 2025</span></p>
+            <p>Fecha de segunda presentación: <span class="info-data">Noviembre 2025</span></p>
+
+            <p class="main-title">Trabajo Práctico Integrador (TPI)</p>
+
+            <div class="consigna-interlineado">
+                <h2>Consigna</h2>
+                <p>Seleccionar de cada clase uno o dos conceptos y/o categoría teórica desarrollada en la clase para profundizarlo desde la bibliografía obligatoria.</p>
+
+                <h3>Para realizar esta tarea será necesario:</h3>
+                <ul>
+                    <li>
+                        [1] Elaborar un listado, minucioso, con los temas y/o categorías teóricas desarrolladas en la clase.
+                    </li>
+                    <li>
+                        [2] Seleccionar del listado anterior, uno o dos temas y/o categorías teóricas centrales- desarrolladas en la clase para especificar la bibliografía [Apellido y Nombre del autor/a; Año de publicación; título del libro y/o artículo; Editorial] y la definición textual de la/s misma/s.
+                    </li>
+                    <li>
+                        [3] Reformulación personal: escribir con sus propias palabras qué quiere decir el autor/a cuando hace referencia a esa categoría teórica y/o concepto.
+                        <span class="note">Extensión máxima 1 o 2 párrafo breves.</span>
+                    </li>
+                    <li>
+                        [4] Escribir brevemente la biografía del autor/a.
+                        <span class="note">Extensión: 1 y 2 párrafos.</span>
+                    </li>
+                </ul>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Clase</th>
+                        <th>¿Qué aprendí de nuevo? <sup>1</sup></th>
+                        <th>Referencia bibliográfica y referencias textuales <sup>2</sup></th>
+                        <th>Reformulaciones de las referencias textuales <sup>3</sup></th>
+                        <th>Biografía del autor/a <sup>4</sup></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Clase">04/2025</td>
+                        <td data-label="¿Qué aprendí de nuevo?">
+                            <div class="justified-content">
+                                Campo de la formación general. <br>
+                                Campo de la formación específica. <br>
+                                <strong>Campo de la formación en la práctica profesional.</strong> <br>
+                                Instancia de definición institucional.
+                            </div>
+                        </td>
+                        <td data-label="Referencia bibliográfica y referencias textuales">
+                            <div class="justified-content">
+                                Ministerio de Educación, Ciencia y Tecnología de Misiones (2022) Diseño Curricular Jurisdiccional para el Profesorado de Educación Tecnológica. Resol. 465/22:
+                                <br><br>
+                                <strong>Campo de la formación en la práctica profesional</strong>
+                                <br>
+                                Orientado al aprendizaje de las capacidades para la actuación docente en las instituciones educativas y en las aulas, a través de la participación e incorporación progresiva en distintos contextos socio educativos (Res 24/07 CFE Anexo 1, 30.3) Pag. 10
+                            </div>
+                        </td>
+                        <td data-label="Reformulaciones de las referencias textuales">
+                            <div class="justified-content">
+                                Es el espacio donde la teoría se encuentra con la realidad, permitiendo que los estudiantes desarrollen las habilidades y la experiencia necesarias para ser educadores competentes.
+                            </div>
+                        </td>
+                        <td data-label="Biografía del autor/a">
+                            <div class="justified-content">
+                                Dr. Miguel Sedoff – Ministro Secretario de Educación, Ciencia y Tecnología
+                                <br>
+                                Alberto Galarza - Pte del CGE
+                                <br>
+                                Prof. Rosana Linares Subsecretaria de Educacion
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td data-label="Clase">05/2025</td>
+                        <td data-label="¿Qué aprendí de nuevo?">
+                            <div class="justified-content">
+                                Matrices de configuración <br>
+                                Biografía escolar
+                            </div>
+                        </td>
+                        <td data-label="Referencia bibliográfica y referencias textuales">
+                            <div class="justified-content">
+                                Alliaud, A, (2003) La biografía escolar en el desempeño profesional de los docentes noveles. Vol. 1. Tesis doctoral, Facultad de Filosofía y Letras, Universidad de Buenos Aires. Material de Cátedra:
+                                <br><br>
+                                <strong>Matrices de configuración:</strong>
+                                <br>
+                                Las matrices de origen de la profesión se producen y reproducen en determinadas condiciones de existencia. Las características formativas del contexto escolar por el que transitaron los actuales maestros podrían, por ejemplo, explicar la permanencia de ciertos rasgos constitutivos de la profesión, creando o re-creando las problemáticas vigentes. Siguiendo con la misma perspectiva teórica, se trata de avanzar en la indagación sobre el principio de producción u organización de las prácticas, en los productos que los sujetos fueron incorporando a lo largo de la historia, contemplando, en este caso, la trayectoria biográfica. Pág. 1
+                            </div>
+                        </td>
+                        <td data-label="Reformulaciones de las referencias textuales">
+                            <div class="justified-content">
+                                Estas matrices nos permiten configurarnos que modelo de docentes queremos ser para nuestros alumnos.
+                            </div>
+                        </td>
+                        <td data-label="Biografía del autor/a">
+                            <div class="justified-content">
+                                <strong>Alliaud Andrea.</strong>
+                                <br>
+                                Doctora en Ciencia de la Educacion por la Universidad de Buenos Aires, magister en Ciencias Sociales y Educacion por la FLACSO. Actualmente se desempeña como profesora adjunta del Departamento de Ciencias de la Educación y directora de proyectos de investigación en el Instituto de Investigaciones en Ciencias de la Educación de la Facultad de Filosofía y Letras de la Universidad de Buenos Aires (UBA). 
+                                <br>
+                                Su área de especialización es la formación de profesores, temática sobre la que investigó, disertó y publicó tanto en el país como en el exterior, además de haber realizado consultorías y ocupado distintos cargos en organismos de gobierno, nacionales e internacionales. Entre otros títulos, es autora de <em>Los artesanos de la enseñanza</em> (2017).
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td data-label="Clase">06/2025</td>
+                        <td data-label="¿Qué aprendí de nuevo?">
+                            <div class="justified-content">
+                                La biografía escolar en los procesos de construcción de la práctica
+                            </div>
+                        </td>
+                        <td data-label="Referencia bibliográfica y referencias textuales">
+                            <div class="justified-content">
+                                Delorenzi, Olga: Biografía Escolar: ¿Determinante de las Prácticas Docentes o ¿Punto de Partida para su construcción? Voces de la Educación Superior / Publicación Digital Nº 2 Dirección Provincial de Educación Superior y Capacitación Educativa DGCyE. Buenos Aires:
+                                <br><br>
+                                Al hablar de tradiciones de formación se comprende por ello, ciertas configuraciones de pensamiento y acción de matriz histórica que se conservan a lo largo del tiempo en diferentes acciones cotidianas de la enseñanza y del aprendizaje. Y al mencionar las experiencias y recuerdos escolares, se hace referencias a las biografías escolares, como el resultado de complejas internalizaciones durante la vida escolar que van generando un “fondo de saber” que regula las prácticas. (Davini; 1995, 79). Pag. 3
+                            </div>
+                        </td>
+                        <td data-label="Reformulaciones de las referencias textuales">
+                            <div class="justified-content">
+                                Nos permite a traves de recordar quienes fueron nuestros maestros, el recorrido que hicimos por la escuela nos abre un abanico de saberes a traves de las practicas.
+                            </div>
+                        </td>
+                        <td data-label="Biografía del autor/a">
+                            <div class="justified-content">
+                                <strong>Olga Delorenzi.</strong>
+                                <br>
+                                Magíster en Filosofía Práctica Contemporánea. Lic. en Ciencias de la Educación, Profesora de Filosofía, Psicología y Pedagogía. 
+                                <br>
+                                Es Profesora del Espacio de la Práctica III y Taller de la Práctica en el Profesorado en Enseñanza Primaria IFDN o 157. También es Profesora Adjunta de Espacios y Taller de la Práctica en el Profesorado en Ciencias Biológicas de la Facultad de Agronomía UNCPBA, y Profesora de Espacio de la Práctica I y II en el IFDN o 156.
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td data-label="Clase">05/2025</td>
+                        <td data-label="¿Qué aprendí de nuevo?">
+                            <div class="justified-content">
+                                Tradiciones en la formación de los docentes: <br>
+                                a) Tradición Normalizadora Disciplinadora: El buen Maestro. <br>
+                                b) Tradición Académica: El docente enseñante. <br>
+                                c) Tradición Eficientista: El docente técnico
+                            </div>
+                        </td>
+                        <td data-label="Referencia bibliográfica y referencias textuales">
+                            <div class="justified-content">
+                                Davini, M. (2005). La formación docente en cuestion: politica y pedagogia. Paidos. Buenos Aires:
+                                <br><br>
+                                <strong>Tradición Normalizadora Disciplinadora: El Buen Maestro</strong>
+                                <br>
+                                Definido el papel del maestro como encargado de difundir un nuevo mensaje tendiente a realizar la asimilacion simbolica de las nuevas clases populares y la integracion moral contra las diferencias regionales o familiares, la tarea de enseñar consistia en [...] la simple difusion de saberes generales. Por lo tanto, el maestro, al igual que el sacerdote, necesitaba para llevar a cabo su funcion civilizadora (casi misionera), la creencia [...] en las posibilidades redentoras del nuevo mensaje ( Alliaud, 1993, pag. 136) Pag 23.
+                                <br>
+                                Si bien el origen de esta tradicion se asento en una utopia comprometida con un cambio social, su marcado caracter civilizador reforzo la dimension de inculacion ideologica de un universo cultural que se imponia a los sujetos como el unico legitimo y, por lo tanto, negador de los universos culturales exteriores de la escuela. La escuela fue, asi, concebida como el ambito del saber, restringiendose a sus espacios a la nocion de cultura.
+                                <br>
+                                De este modo, se implanta socialmente la vision de la funcion docente como factor de disciplinamiento (en el sentido de Foucault, 1989; 1987), para la formacion del caracter a traves de toda una gama de premios y castigos -tangibles o simbolicos- como base del comportamiento socioprofesional. Pag 25
+                            </div>
+                        </td>
+                        <td data-label="Reformulaciones de las referencias textuales">
+                            <div class="justified-content">
+                                Esta tradicion nos esta mostrando de como es la funcion de un maestro, como tiene que comportarse ante tal situacion con el alumno, y como disciplinarlo.
+                            </div>
+                        </td>
+                        <td data-label="Biografía del autor/a">
+                            <div class="justified-content">
+                                <strong>Davini, Maria Cristina</strong>
+                                <br>
+                                Licenciada en Ciencias de la Educación por la Universidad de Buenos Aires y Doctora en Ciencias Humanas por la Pontificia Universidad Católica de Río de Janeiro. Es especialista en formación docente y en didáctica.
+                                <br>
+                                Se ha desempeñado como profesora titular e investigadora (UBA), es profesora invitada en universidades extranjeras y consultora de organismos nacionales e internacionales en temas de su especialidad. También ha desarrollado una extensa labor en educación en salud pública en el país y en América Latina. Es autora de numerosas publicaciones, tanto en el campo de la formación docente y la enseñanza, como en la educación permanente en salud.
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td data-label="Clase">08/2025</td>
+                        <td data-label="¿Qué aprendí de nuevo?">
+                            <div class="justified-content">
+                                La observacion
+                            </div>
+                        </td>
+                        <td data-label="Referencia bibliográfica y referencias textuales">
+                            <div class="justified-content">
+                                "La observación es un elemento fundamental de todo proceso investigativo; en ella se apoya el investigador para obtener el mayor numero de datos." (Metodología Cualitativa Material de Cátedra Práctica Profesional I, s.f.)
+                            </div>
+                            </td>
+                        <td data-label="Reformulaciones de las referencias textuales">
+                            <div class="justified-content">
+                                Según el material de cátedra, la observación se considera esencial en cualquier proceso de investigación, puesto que el investigador se basa en esta técnica para recopilar la mayor cantidad de información posible.
+                            </div>
+                        </td>
+                        <td data-label="Biografía del autor/a">
+                            <div class="justified-content">
+                                Steven J. Taylor y Robert Bogdan son profesores e investigadores estadounidenses que se hicieron conocidos por su trabajo pionero en metodología cualitativa y etnografía. Su enfoque se centra en la perspectiva desde adentro (*"insider's view"*) para comprender la percepción que tienen los actores sociales de sus propias experiencias. Son autores del influyente libro "Introducción a los Métodos Cualitativos de Investigación" (1986).
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td data-label="Clase">10/2025</td>
+                        <td data-label="¿Qué aprendí de nuevo?">
+                            <div class="justified-content">
+                                Aproximaciones a la noción de Instituciones
+                            </div>
+                        </td>
+                        <td data-label="Referencia bibliográfica y referencias textuales">
+                            <div class="justified-content">
+                                Los distintos autores definen estas significaciones como una dimensión que el sujeto hace suya a través de los procesos de socialización temprana, y luego completa y consolida en los de socialización profesional y política.
+                                <br>
+                                (Fernández, 1996, p. 9)
+                            </div>
+                        </td>
+                        <td data-label="Reformulaciones de las referencias textuales">
+                            <div class="justified-content">
+                                Los diversos teóricos coinciden en que las significaciones (es decir, las instituciones internalizadas) constituyen una dimensión que es incorporada por el sujeto a través de la socialización inicial (temprana), y que posteriormente se fortalece y se completa mediante los procesos de socialización profesional y política.
+                            </div>
+                        </td>
+                        <td data-label="Biografía del autor/a">
+                            <div class="justified-content">
+                                <strong>Fernández, Lidia M.</strong> es una **destacada educadora e investigadora argentina**, reconocida como principal **referente en Análisis Institucional de la Educación**. Se graduó como **Profesora y Licenciada en Ciencias de la Educación** en la Facultad de Filosofía y Letras de la Universidad de Buenos Aires (UBA). A lo largo de su trayectoria académica, ha desarrollado una vasta experiencia en investigación-intervención y en la formación de profesionales, docentes e investigadores en esta línea de trabajo. Es Profesora Consulta de la UBA y ha recibido el Doctorado Honoris Causa por sus valiosos aportes al campo.
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td data-label="Clase">10/2025</td>
+                        <td data-label="¿Qué aprendí de nuevo?">
+                            <div class="justified-content">
+                                Aproximaciones a la noción de práctica docente
+                            </div>
+                        </td>
+                        <td data-label="Referencia bibliográfica y referencias textuales">
+                            <div class="justified-content">
+                                "Pareciera que se prioriza el salón de clases como único espacio de conocimiento de la realidad en que se habrá de actuar desconociendo que en su interior se articulan múltiples determinaciones de orden extradidáctico que se inscriben en la estructura y dinámica institucional que vinculan a los actores individuales a una historia social compartida." (Edelstein, s.f., p. 1)
+                            </div>
+                        </td>
+                        <td data-label="Reformulaciones de las referencias textuales">
+                            <div class="justified-content">
+                                Edelstein sugiere que existe una tendencia a reducir la práctica de la enseñanza al espacio del aula, considerándolo el único lugar para comprender la realidad educativa. Esta visión es limitante, ya que ignora que dentro del salón de clases operan influencias de naturaleza extradidáctica. Dichas influencias están ancladas en la estructura y el funcionamiento institucional, elementos que, a su vez, conectan a los docentes y estudiantes con una historia social y compartida.
+                            </div>
+                        </td>
+                        <td data-label="Biografía del autor/a">
+                            <div class="justified-content">
+                                **Gloria Edelstein** es una docente y Doctora en Educación argentina. Es profesora de Pedagogía y Psicopedagogía (UNC) y Doctora en Educación (UBA). Es reconocida por su trabajo en el campo de la formación docente y el análisis didáctico de las prácticas de la enseñanza. Fue Decana de la Facultad de Filosofía y Humanidades de la Universidad Nacional de Córdoba y es autora de numerosos libros, incluyendo <em>Formar y formarse en la enseñanza</em> (2011).
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            <div class="table-reference-block consigna-interlineado">
+                <p><strong>1</strong> Elaborar un listado, minucioso, con los temas y/o categorías teóricas desarrolladas en la clase.</p>
+                <p><strong>2</strong> Seleccionar del listado anterior, uno o dos -temas y/o categorías teóricas centrales- desarrolladas en la clase para especificar la bibliografía [Apellido y Nombre del autor/a; Año de publicación; título del libro y/o artículo; Editorial] y la definición textual de la/s misma/s.</p>
+                <p><strong>3</strong> Reformulación personal: escribir con sus propias palabras qué quiere decir el autor/a cuando hace referencia a esa categoría teórica y/o concepto. Extensión máxima 1 o 2 párrafo breves.</p>
+                <p><strong>4</strong> Escribir brevemente la biografía del autor/a. (Extensión: 1 y 2 párrafos).</p>
+            </div>
+            <div class="js-status" id="status-message">
+                El JavaScript está activo. Haz clic aquí para comprobarlo.
+            </div>
+        </div>
+        
+        <script>
+            // El script se mantiene igual
+            const JS_STATUS_KEY = 'js_status_active';
+
+            function actualizarEstado(activo) {
+                let statusElement = document.getElementById('status-message');
+                if (!statusElement) return;
+
+                if (activo) {
+                    statusElement.textContent = '✅ Interacción exitosa. El JavaScript funciona en este archivo único.';
+                    statusElement.classList.add('js-status-active');
+                    localStorage.setItem(JS_STATUS_KEY, 'true');
+                } else {
+                    statusElement.textContent = 'El JavaScript está activo. Haz clic aquí para comprobarlo.';
+                    statusElement.classList.remove('js-status-active');
+                }
+            }
+
+            function inicializarJS() {
+                const isPersistent = localStorage.getItem(JS_STATUS_KEY) === 'true';
+
+                if (isPersistent) {
+                    actualizarEstado(true);
+                } else {
+                    actualizarEstado(true); 
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', inicializarJS);
+        </script>
+    </div>
+</body>
+</html>
